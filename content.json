@@ -1,0 +1,153 @@
+{
+  "_comment": "Edit copy here. Run node apply-content.js to push changes into HTML files.",
+
+  "site": {
+    "name": "Poliksena Christova",
+    "role": "Product Designer",
+    "email": "poliksena.s@gmail.com",
+    "phone": "+359 883 36 2528",
+    "linkedin": "https://www.linkedin.com/in/poliksena-christova/",
+    "behance": "https://www.behance.net/polyxena",
+    "cv": "https://drive.google.com/file/d/1P525Btr8vrFqQZHJARyFHGom_I9WY881/view?usp=sharing",
+    "year": "2026"
+  },
+
+  "works": {
+    "paysafe": {
+      "navTitle": "Scaling Paysafe's Global Brand Identity",
+      "heroTitle": "Unifying Paysafe: Scaling a Global Design System",
+      "subtitle": "Consolidating 6 acquired brands into a unified design ecosystem under a high-pressure deadline.",
+      "badges": ["Strategy", "Product design", "Design Ops", "Design system", "Art direction"],
+      "challenge": {
+        "title": "Challenge",
+        "body": "Paysafe faced massive \"design debt\" across 6 sub-brands with varying levels of maturity. We had to execute a complete visual rebrand across iOS, Android, and Web in one release cycle. The constraint: zero changes to UX flows or component logic — only \"skinning\" and asset replacement — requiring a surgical approach to the design system."
+      },
+      "strategy": {
+        "title": "Strategy & Leadership",
+        "intro": "I pivoted the project from a simple \"paint job\" to a Global Design System (GDS) migration. I led the audit of legacy builds and established a semantic colour architecture that allowed us to \"multi-brand\" a single component library.",
+        "metrics": [
+          { "title": "Stakeholder Alignment", "body": "Acted as the bridge between an external Brand Agency and 5+ internal development teams to ensure vision was technically feasible." },
+          { "title": "System Architecture", "body": "Designed a dynamic colour strategy and semantic naming convention that solved years of \"hard-coded hex value\" issues." },
+          { "title": "Asset Engineering", "body": "Built a centralised, colour-agnostic asset vault (icons / illustrations) that automatically adapts to brand themes via Figma variables." }
+        ]
+      },
+      "impact": {
+        "title": "Impact",
+        "metrics": [
+          { "title": "2/3 Reduction in Asset Debt", "body": "The \"Asset Vault\" model meant developers called 1 global file instead of managing 6 brand-specific repositories." },
+          { "title": "Faster Sub-Brand Integration", "body": "New brand onboarding dropped from 3 months to 5 business days." },
+          { "title": "30% Reduction in Design Ops", "body": "By centralising 1,200+ legacy assets into 500+ global components, eliminating redundant per-brand design tickets." },
+          { "title": "WCAG Accessibility Compliance", "body": "All visual elements were audited and adjusted to meet WCAG level AA or above." }
+        ]
+      },
+      "testimonial": {
+        "quote": "Thanks for helping to drive forward the agile testing team focussed on website improvements. Your leadership and experience here has been invaluable. Great work!",
+        "name": "Kyle Smith",
+        "role": "Director, Marketing Strategy, Paysafe"
+      }
+    },
+
+    "discovery": {
+      "navTitle": "Optimizing Discovery to Reduce Waste",
+      "heroTitle": "Optimizing Discovery to Reduce Waste",
+      "subtitle": "Implementing a unified product discovery framework to eliminate feature thrashing and accelerate delivery",
+      "badges": ["Strategy", "Research", "Design Ops"],
+      "challenge": {
+        "title": "Challenge",
+        "body": "Hyper-growth led to \"Feature Thrashing.\" Due to siloed planning, ~30% of features were abandoned mid-development, leading to significant engineering friction, redundant work across teams, and high burnout."
+      },
+      "strategy": {
+        "title": "The Strategic Intervention",
+        "intro": "I treated the internal organisation as a product. I conducted a Meta-Discovery to identify why product decisions were failing and implemented a unified Discovery Framework to shift the culture from \"Execution-First\" to \"Certainty-First.\"",
+        "metrics": [
+          { "title": "Internal Audit", "body": "Facilitated workshops with 20+ stakeholders (PMs, BAs, Eng) to map the \"Value Leakage\" in our current delivery cycle" },
+          { "title": "The Framework", "body": "Co-designed a tailored Double-Diamond workflow and a RACI Matrix to clarify ownership, ensuring no design work starts without a validated problem statement" },
+          { "title": "Engineering Alignment", "body": "Acted as a mediator to rebuild trust with dev teams by introducing \"Discovery Planning,\" ensuring that by the time a ticket hits a sprint, its business value is 90% \"de-risked.\"" }
+        ]
+      },
+      "impact": {
+        "title": "Impact",
+        "metrics": [
+          { "title": "25% Decrease in \"Scrapped\" Features", "body": "By implementing mandatory discovery checkpoints, we started identifying early redundant features before they reached the expensive development phases" },
+          { "title": "Increase in Engineering Velocity", "body": "Reduced \"re-work\" and context switching by ensuring 100% of high-priority tasks had cross-functional alignment before grooming" },
+          { "title": "60% Adoption Rate", "body": "Successfully rolled out the framework to 4 core product teams within the first quarter of implementation" },
+          { "title": "Faster Discovery Cycles", "body": "Established a \"Discovery Toolkit\" that reduced the time to go from \"Idea\" to \"Validated Brief\" from 6 weeks to 3 weeks" }
+        ]
+      },
+      "testimonial": {
+        "quote": "New design for Permissions' structure is perfect",
+        "name": "Jonas Hohmann",
+        "role": "Co-Founder & CTO of neoshare AG"
+      }
+    },
+
+    "marketplace": {
+      "navTitle": "Global Scaling of a Service Marketplace",
+      "heroTitle": "Global Scaling of a Service Marketplace",
+      "subtitle": "Architect the digital transformation of Domestina from a local \"in-house\" agency to a scalable, multi-market cleaning services marketplace (Bulgaria, Greece, Spain).",
+      "badges": ["Strategy", "Lead designer", "Art direction"],
+      "challenge": {
+        "title": "The Challenge: The Pandemic Pivot",
+        "body": "In 2020, COVID-19 invalidated Domestina's original \"in-house\" business model. We had to rapidly pivot from a managed service to a Comparison-First Marketplace, requiring a system that could onboard 100+ independent companies while maintaining our 9.5/10 customer satisfaction rating."
+      },
+      "strategy": {
+        "title": "The Strategic Intervention",
+        "intro": "Working directly with the CEO and CTO, I was tasked with redesigning the entire platform DNA.",
+        "metrics": [
+          { "title": "Marketplace Architecture", "body": "I designed the end-to-end \"Provider Onboarding\" and \"Real-time Scheduling\" engines. This allowed external companies to plug into our ecosystem without manual intervention." },
+          { "title": "Localisation & Expansion", "body": "Led the UX strategy for our 2024–2025 expansion into Greece and Spain. I built a localised design infrastructure that handled different currencies, tax laws, and service types without duplicating design effort" },
+          { "title": "Pricing Engine UX", "body": "Simplified a complex multi-variable pricing model into an \"Instant Quote\" interface, reducing the friction between browsing and booking" }
+        ]
+      },
+      "impact": {
+        "title": "Impact",
+        "metrics": [
+          { "title": "Geo-Growth", "body": "Successfully scaled the platform from 1 market (Bulgaria) to 3 (Greece, Spain) using a unified, localised design system" },
+          { "title": "30% Bounce Rate Reduction", "body": "Redesigned the booking funnel to prioritise \"Instant Pricing,\" significantly increasing user session-to-booking intent" },
+          { "title": "20% Increase in Traffic", "body": "Growth-driven UX improvements and SEO-optimised landing pages led to a steady climb in organic platform visits" },
+          { "title": "98.5% Satisfaction Rate", "body": "Despite 100+ third-party providers joining, our UX guardrails ensured a consistent 9.4/10 average rating across 180k+ bookings" },
+          { "title": "100+ Providers Onboarded", "body": "Designed the self-service provider dashboard that allowed rapid scaling without increasing internal headcount" }
+        ]
+      },
+      "testimonial": {
+        "quote": "Poli didn't just redesign our UI, she contributed in re-architecting our entire marketplace logic. Her work on the provider onboarding and booking flows allowed us to scale across three countries without adding technical debt or operational bloat. She is a true strategic partner.",
+        "name": "Vladislav Simov",
+        "role": "Founder & CTO of Domestina.bg"
+      }
+    },
+
+    "b2b-scaling": {
+      "navTitle": "Scaling B2B Infrastructure: The White-Label Framework",
+      "heroTitle": "Scaling B2B Infrastructure: The White-Label Framework",
+      "subtitle": "Architecting a \"Plug-and-Play\" design engine for Paysafe's Embedded Wallet to accelerate B2B sales cycles and standardize developer integration.",
+      "badges": ["Strategy", "Product design", "Design system", "Art direction"],
+      "challenge": {
+        "title": "The Challenge: The Sales & Integration Bottleneck",
+        "body": "Paysafe's embedded wallet services were experiencing rapid growth, but manually customizing UI mockups for every single B2B client pitch was creating a massive bottleneck. We needed a scalable solution to empower the sales team to pitch faster, while simultaneously providing external developers with strict, standardized guidelines for implementation."
+      },
+      "strategy": {
+        "title": "Strategy & Leadership",
+        "intro": "I moved the team from \"Manual Mockups\" to an Automated Demo Engine. I architected a scalable white-label framework that allowed services to be embedded into external partner ecosystems with 80% less manual design effort.",
+        "metrics": [
+          { "title": "Architecture", "body": "Built a scalable white-label framework using Figma variables. This allowed us to automatically swap a client's brand (logos, colors, fonts) across complex embedded wallet flows (100+ flows) in minutes rather than days." },
+          { "title": "Standardization", "body": "Documented clear flow sequences and styling limitations, creating a definitive \"Truth of the Product\" blueprint that eliminated guesswork for external client developers during integration." },
+          { "title": "Sales Enablement", "body": "Developed an interactive master template and 10 industry-specific demo apps (Gaming, E-commerce, etc.). This empowered the sales team to instantly pitch high-fidelity, customized prototypes without needing a designer in the room." }
+        ]
+      },
+      "impact": {
+        "title": "Outcome",
+        "metrics": [
+          { "title": "80% Faster Demo Delivery", "body": "Reduced the time required to prepare custom client demos from 1–2 weeks down to just a few days, drastically accelerating the sales pipeline." },
+          { "title": "Automated Design Theming", "body": "Eliminated hours of manual design effort per client by leveraging semantic color variables to instantly adapt core components to any merchant's brand guidelines." },
+          { "title": "10 Industry \"Master Demos\"", "body": "Scaled our pitch capabilities by providing the sales team with a pre-built library of interactive apps tailored to 10 distinct B2B industries." },
+          { "title": "50% Drop in Support Tickets", "body": "By providing clients with a definitive \"Flow Blueprint,\" we reduced implementation support tickets related to styling limitations by nearly 50%." }
+        ]
+      },
+      "testimonial": {
+        "quote": "Poli, your dedication to rebranding is truly inspiring! Your support and hard work are invaluable and make a remarkable difference!",
+        "name": "Doroteya Dineva",
+        "role": "Product Manager, Paysafe"
+      }
+    }
+  }
+}

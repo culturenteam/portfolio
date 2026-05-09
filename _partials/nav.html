@@ -1,0 +1,46 @@
+<script src="{{root}}js/password.js"></script>
+<nav class="nav" aria-label="Primary">
+  <a href="{{root}}index.html" class="nav__logo" aria-label="Home">
+    <img src="{{root}}assets/icons/nav-logo-new.svg" alt="" width="40" height="40" />
+  </a>
+
+  <button class="nav__toggle" type="button"
+          aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle menu">
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+  </button>
+
+  <div id="primary-menu" class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link" type="button"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="works-menu">
+        Work
+      </button>
+      <div id="works-menu" class="menu" role="menu" hidden>
+        <a href="{{root}}works/paysafe.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="{{root}}assets/images/logos/paysafe.svg" alt="Paysafe" /></span>
+          <span class="menu-item__title">Scaling Paysafe's Global Brand Identity</span>
+        </a>
+        <a href="{{root}}works/discovery.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="{{root}}assets/images/logos/neoshare.svg" alt="Neoshare" /></span>
+          <span class="menu-item__title">Optimizing Discovery to Reduce Waste</span>
+        </a>
+        <a href="{{root}}works/marketplace.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="{{root}}assets/images/logos/domestina.svg" alt="Domestina" /></span>
+          <span class="menu-item__title">Global Scaling of a Service Marketplace</span>
+        </a>
+        <a href="{{root}}works/b2b-scaling.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="{{root}}assets/images/logos/paysafe.svg" alt="Paysafe" /></span>
+          <span class="menu-item__title">Scaling B2B Infrastructure: The White-Label Framework</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="{{root}}experience.html" class="nav__link">Experience</a>
+    <a href="{{root}}about.html"      class="nav__link">About</a>
+    <a href="{{root}}contacts.html"   class="nav__link">Contact</a>
+    <a href="https://drive.google.com/file/d/1P525Btr8vrFqQZHJARyFHGom_I9WY881/view?usp=sharing"
+       class="btn btn--outlined" target="_blank" rel="noopener">Download CV <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>

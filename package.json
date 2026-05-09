@@ -1,0 +1,10 @@
+{
+  "name": "poliksena-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website — Poliksena Christova",
+  "scripts": {
+    "build": "node build.js",
+    "init": "node init-partials.js && node build.js",
+    "dev": "npx serve . --listen 3000"
+  }
+}

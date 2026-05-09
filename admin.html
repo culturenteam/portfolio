@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Editor — Poliksena Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #141414;
+      --gray: #414641;
+      --light: #f5f5f7;
+      --border: #cdd2c8;
+      --accent: #910590;
+      --red: #dd0042;
+      --white: #ffffff;
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--light);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px;
+      height: 56px;
+      background: var(--black);
+      color: #f5f5f0;
+    }
+    header h1 { font-size: 14px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
+    header .hint { font-size: 12px; opacity: 0.5; }
+
+    .toolbar {
+      display: flex; gap: 8px; align-items: center;
+      padding: 16px 32px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar select {
+      padding: 6px 10px; border: 1px solid var(--border);
+      border-radius: 4px; font-size: 14px; font-family: var(--font);
+    }
+    .btn {
+      padding: 7px 16px; border: 1px solid currentColor;
+      border-radius: 4px; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: var(--font);
+      transition: 0.15s ease;
+    }
+    .btn--primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .btn--primary:hover { background: var(--red); border-color: var(--red); }
+    .btn--outline { background: transparent; color: var(--black); }
+    .btn--outline:hover { background: var(--light); }
+    .badge { padding: 3px 8px; background: #e8f5e9; color: #157a38; border-radius: 3px; font-size: 12px; font-weight: 600; }
+    .badge--warn { background: #fff3cd; color: #856404; }
+
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 112px); }
+
+    .sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 16px 0;
+      overflow-y: auto;
+    }
+    .sidebar__section { padding: 8px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gray); margin-top: 8px; }
+    .sidebar__item {
+      display: block; padding: 8px 20px; font-size: 14px; cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: 0.1s;
+    }
+    .sidebar__item:hover { background: var(--light); }
+    .sidebar__item.active { border-left-color: var(--accent); background: var(--light); font-weight: 600; }
+
+    .editor { padding: 32px; overflow-y: auto; }
+    .editor__title { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--gray); }
+    .field input, .field textarea {
+      width: 100%; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 4px;
+      font-family: var(--font); font-size: 14px;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .card__title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gray); }
+    .card__index { font-size: 12px; background: var(--light); border-radius: 3px; padding: 2px 7px; color: var(--gray); font-weight: 600; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    #status-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: 32px; display: flex; align-items: center; padding: 0 32px;
+      font-size: 12px; background: #f0f7f0; color: #157a38;
+      border-top: 1px solid #c3e6cb;
+      transform: translateY(100%); transition: transform 0.2s;
+    }
+    #status-bar.visible { transform: translateY(0); }
+
+    .download-wrap { text-align: center; padding: 40px; color: var(--gray); font-size: 14px; }
+    .download-wrap a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Content Editor</h1>
+  <span class="hint">Local only — changes stay in your browser until you export</span>
+</header>
+
+<div class="toolbar">
+  <select id="page-select">
+    <option value="paysafe">Paysafe — Global Brand Identity</option>
+    <option value="discovery">neoshare — Optimizing Discovery</option>
+    <option value="marketplace">Domestina — Service Marketplace</option>
+    <option value="b2b-scaling">Paysafe — B2B Scaling</option>
+  </select>
+  <span id="dirty-badge" class="badge badge--warn" style="display:none">Unsaved changes</span>
+  <span style="flex:1"></span>
+  <button class="btn btn--outline" onclick="loadFromFile()">📂 Load content.json</button>
+  <button class="btn btn--primary" onclick="exportJSON()">⬇ Export content.json</button>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar__section">Case Study</div>
+    <a class="sidebar__item active" data-section="hero" onclick="showSection('hero', this)">Hero</a>
+    <a class="sidebar__item" data-section="challenge" onclick="showSection('challenge', this)">Challenge</a>
+    <a class="sidebar__item" data-section="strategy" onclick="showSection('strategy', this)">Strategy</a>
+    <a class="sidebar__item" data-section="impact" onclick="showSection('impact', this)">Impact</a>
+    <a class="sidebar__item" data-section="testimonial" onclick="showSection('testimonial', this)">Testimonial</a>
+    <div class="sidebar__section">Site</div>
+    <a class="sidebar__item" data-section="site" onclick="showSection('site', this)">Global Info</a>
+  </nav>
+
+  <div class="editor" id="editor-pane">
+    <p style="color:var(--gray);font-size:14px">
+      Load your <strong>content.json</strong> file to start editing.
+      Click <em>📂 Load content.json</em> above.
+    </p>
+  </div>
+</div>
+
+<div id="status-bar">✓ Exported — replace your content.json with the downloaded file, then run <code style="margin-left:4px">node build.js</code></div>
+
+<!-- Hidden file input -->
+<input type="file" id="file-input" accept=".json" style="display:none" onchange="handleFile(event)" />
+
+<script>
+let data = null;
+let currentPage = 'paysafe';
+let currentSection = 'hero';
+let dirty = false;
+
+// ── File loading ──────────────────────────────────────────────────────────────
+function loadFromFile() {
+  document.getElementById('file-input').click();
+}
+
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      data = JSON.parse(ev.target.result);
+      dirty = false;
+      renderSection();
+      document.getElementById('dirty-badge').style.display = 'none';
+    } catch (err) {
+      alert('Invalid JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+document.getElementById('page-select').addEventListener('change', e => {
+  currentPage = e.target.value;
+  renderSection();
+});
+
+function showSection(section, el) {
+  currentSection = section;
+  document.querySelectorAll('.sidebar__item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  renderSection();
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function renderSection() {
+  if (!data) return;
+  const pane = document.getElementById('editor-pane');
+  const work = data.works?.[currentPage];
+
+  if (currentSection === 'site') {
+    pane.innerHTML = renderSite();
+    return;
+  }
+  if (!work) { pane.innerHTML = '<p>Page not found in JSON.</p>'; return; }
+
+  const renders = { hero, challenge, strategy, impact, testimonial };
+  pane.innerHTML = renders[currentSection]?.(work) ?? '<p>Unknown section.</p>';
+  pane.querySelectorAll('input,textarea').forEach(el => {
+    el.addEventListener('input', () => markDirty());
+  });
+}
+
+function field(label, path, val, multiline = false) {
+  const tag = multiline ? 'textarea' : 'input';
+  const val2 = (val ?? '').toString().replace(/"/g, '&quot;');
+  return `<div class="field">
+    <label>${label}</label>
+    ${multiline
+      ? `<textarea data-path="${path}" rows="4">${(val ?? '')}</textarea>`
+      : `<input type="text" data-path="${path}" value="${val2}" />`}
+  </div>`;
+}
+
+function metricCard(m, i, pathBase) {
+  return `<div class="card">
+    <div class="card__header"><span class="card__title">Metric</span><span class="card__index">#${i+1}</span></div>
+    ${field('Title', `${pathBase}.${i}.title`, m.title)}
+    ${field('Body', `${pathBase}.${i}.body`, m.body, true)}
+  </div>`;
+}
+
+function hero(w) {
+  return `<div class="editor__title">Hero</div>
+    ${field('Nav dropdown title', `works.${currentPage}.navTitle`, w.navTitle)}
+    ${field('Page title (H1)', `works.${currentPage}.heroTitle`, w.heroTitle)}
+    ${field('Subtitle', `works.${currentPage}.subtitle`, w.subtitle, true)}
+    ${field('Badges (comma-separated)', `works.${currentPage}.badges`, (w.badges||[]).join(', '))}`;
+}
+
+function challenge(w) {
+  return `<div class="editor__title">Challenge</div>
+    ${field('Section title', `works.${currentPage}.challenge.title`, w.challenge?.title)}
+    ${field('Body text', `works.${currentPage}.challenge.body`, w.challenge?.body, true)}`;
+}
+
+function strategy(w) {
+  const metrics = (w.strategy?.metrics || []).map((m,i) => metricCard(m, i, `works.${currentPage}.strategy.metrics`)).join('');
+  return `<div class="editor__title">Strategy</div>
+    ${field('Section title', `works.${currentPage}.strategy.title`, w.strategy?.title)}
+    ${field('Intro paragraph', `works.${currentPage}.strategy.intro`, w.strategy?.intro, true)}
+    <hr class="divider" />
+    <div class="card__title" style="margin-bottom:12px">Metrics</div>
+    ${metrics}`;
+}
+
+function impact(w) {
+  const metrics = (w.impact?.metrics || []).map((m,i) => metricCard(m, i, `works.${currentPage}.impact.metrics`)).join('');
+  return `<div class="editor__title">Impact / Outcome</div>
+    ${field('Section title', `works.${currentPage}.impact.title`, w.impact?.title)}
+    <hr class="divider" />
+    <div class="card__title" style="margin-bottom:12px">Metrics</div>
+    ${metrics}`;
+}
+
+function testimonial(w) {
+  return `<div class="editor__title">Testimonial</div>
+    ${field('Quote text', `works.${currentPage}.testimonial.quote`, w.testimonial?.quote, true)}
+    ${field('Person name', `works.${currentPage}.testimonial.name`, w.testimonial?.name)}
+    ${field('Role / title', `works.${currentPage}.testimonial.role`, w.testimonial?.role)}`;
+}
+
+function renderSite() {
+  const s = data.site || {};
+  return `<div class="editor__title">Global Site Info</div>
+    ${field('Full name', 'site.name', s.name)}
+    ${field('Role / tagline', 'site.role', s.role)}
+    ${field('Email', 'site.email', s.email)}
+    ${field('Phone', 'site.phone', s.phone)}
+    ${field('LinkedIn URL', 'site.linkedin', s.linkedin)}
+    ${field('Behance URL', 'site.behance', s.behance)}
+    ${field('CV (Google Drive URL)', 'site.cv', s.cv)}
+    ${field('Footer year', 'site.year', s.year)}`;
+}
+
+// ── Change tracking ───────────────────────────────────────────────────────────
+function markDirty() {
+  if (!dirty) {
+    dirty = true;
+    document.getElementById('dirty-badge').style.display = '';
+  }
+  // Sync value back into data object
+  document.querySelectorAll('[data-path]').forEach(el => {
+    setNestedValue(data, el.dataset.path, el.value);
+  });
+}
+
+function setNestedValue(obj, path, value) {
+  const keys = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const k = keys[i];
+    const nextKey = keys[i + 1];
+    if (cur[k] === undefined) cur[k] = isNaN(nextKey) ? {} : [];
+    cur = cur[k];
+  }
+  const last = keys[keys.length - 1];
+  // Handle badges comma → array
+  if (path.endsWith('.badges')) {
+    cur[last] = value.split(',').map(s => s.trim()).filter(Boolean);
+  } else {
+    cur[last] = value;
+  }
+}
+
+// ── Export ────────────────────────────────────────────────────────────────────
+function exportJSON() {
+  if (!data) { alert('Load a content.json file first.'); return; }
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'content.json';
+  a.click();
+
+  dirty = false;
+  document.getElementById('dirty-badge').style.display = 'none';
+  const bar = document.getElementById('status-bar');
+  bar.classList.add('visible');
+  setTimeout(() => bar.classList.remove('visible'), 5000);
+}
+</script>
+
+</body>
+</html>

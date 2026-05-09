@@ -1,0 +1,15 @@
+# Claude Code local files
+.claude/settings.local.json
+.claude/launch.json
+.claude/worktrees/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+
+# Local Netlify folder
+.netlify

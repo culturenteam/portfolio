@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimizing Discovery to Reduce Waste — Poliksena Christova</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://porfolio.polyxena.design/works/discovery.html" />
+  <meta property="og:title"       content="Optimizing Discovery to Reduce Waste — Poliksena Christova" />
+  <meta property="og:description" content="How I implemented a unified product discovery framework that cut scrapped features by 25% and halved discovery cycle time at neoshare." />
+  <meta property="og:image"       content="https://porfolio.polyxena.design/assets/images/projects/discovery-thumb.png" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Optimizing Discovery to Reduce Waste — Poliksena Christova" />
+  <meta name="twitter:description" content="How I implemented a unified product discovery framework that cut scrapped features by 25% and halved discovery cycle time at neoshare." />
+  <meta name="twitter:image"      content="https://porfolio.polyxena.design/assets/images/projects/discovery-thumb.png" />
+</head>
+<body class="page">
+
+  <!-- ============================================================
+       NAV
+       ============================================================ -->
+  <!-- #NAV -->
+<script src="../js/password.js"></script>
+<nav class="nav" aria-label="Primary">
+  <a href="../index.html" class="nav__logo" aria-label="Home">
+    <img src="../assets/icons/nav-logo-new.svg" alt="" width="40" height="40" />
+  </a>
+
+  <button class="nav__toggle" type="button"
+          aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle menu">
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+  </button>
+
+  <div id="primary-menu" class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link" type="button"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="works-menu">
+        Work
+      </button>
+      <div id="works-menu" class="menu" role="menu" hidden>
+        <a href="../works/paysafe.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="../assets/images/logos/paysafe.svg" alt="Paysafe" /></span>
+          <span class="menu-item__title">Scaling Paysafe's Global Brand Identity</span>
+        </a>
+        <a href="../works/discovery.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="../assets/images/logos/neoshare.svg" alt="Neoshare" /></span>
+          <span class="menu-item__title">Optimizing Discovery to Reduce Waste</span>
+        </a>
+        <a href="../works/marketplace.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="../assets/images/logos/domestina.svg" alt="Domestina" /></span>
+          <span class="menu-item__title">Global Scaling of a Service Marketplace</span>
+        </a>
+        <a href="../works/b2b-scaling.html" class="menu-item" role="menuitem">
+          <span class="menu-item__logo"><img src="../assets/images/logos/paysafe.svg" alt="Paysafe" /></span>
+          <span class="menu-item__title">Scaling B2B Infrastructure: The White-Label Framework</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="../experience.html" class="nav__link">Experience</a>
+    <a href="../about.html"      class="nav__link">About</a>
+    <a href="../contacts.html"   class="nav__link">Contact</a>
+    <a href="https://drive.google.com/file/d/1P525Btr8vrFqQZHJARyFHGom_I9WY881/view?usp=sharing"
+       class="btn btn--outlined" target="_blank" rel="noopener">Download CV <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>
+<!-- /NAV -->
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main>
+
+    <!-- HERO ------------------------------------------------------ -->
+    <section class="section section--warm section--flush" aria-labelledby="case-title">
+      <a class="case-back" href="../index.html">← Back to work</a>
+
+      <div class="case-hero case-hero--light">
+        <div class="case-hero__logo">
+          <img src="../assets/images/logos/neoshare.svg" alt="Neoshare" />
+        </div>
+        <h1 id="case-title" class="case-hero__title">
+          Optimizing Discovery to Reduce Waste
+        </h1>
+        <p class="case-hero__subtitle">
+          Implementing a unified product discovery framework to eliminate feature thrashing and accelerate delivery
+        </p>
+        <div class="case-hero__tags">
+          <span class="badge">Strategy</span>
+          <span class="badge">Research</span>
+          <span class="badge">Design Ops</span>
+        </div>
+      </div>
+
+      <div class="case-hero__media">
+        <img src="../assets/images/projects/discovery-thumb.png" alt="Discovery framework overview — wireframes and process diagrams" />
+      </div>
+    </section>
+
+    <!-- CONTENT --------------------------------------------------- -->
+    <section class="section--light section--flush case-content" aria-label="Case study">
+      <div class="case-content__inner">
+
+        <!-- 1. Context -->
+        <article class="case-block case-block--prose">
+          <h2 class="case-block__title">Context</h2>
+          <p class="case-block__lede">
+            neoshare is an AI-first B2B SaaS platform based in Munich, focused on digitizing and
+            automating complex commercial real estate and financing workflows. It provides an
+            end-to-end system for banks, real estate firms, and investors to manage debt advisory,
+            portfolio operations, and data-driven decision-making at scale.
+          </p>
+        </article>
+
+        <!-- 2. Challenge -->
+        <article class="case-block case-block--prose">
+          <h2 class="case-block__title">Challenge</h2>
+          <p class="case-block__lede">
+            Hyper-growth led to &ldquo;Feature Thrashing.&rdquo; Due to siloed planning,
+            ~30% of features were abandoned mid-development, leading to significant engineering
+            friction, redundant work across teams, and high burnout.
+          </p>
+        </article>
+
+        <!-- 3. The Strategic Intervention -->
+        <article class="case-block case-block--split">
+          <div class="case-block__aside">
+            <h2 class="case-block__title">The Strategic Intervention</h2>
+          </div>
+          <div class="case-block__body">
+            <p>
+              I treated the internal organization as a product. I conducted a Meta-Discovery to
+              identify why product decisions were failing and implemented a unified Discovery
+              Framework to shift the culture from &ldquo;Execution-First&rdquo; to
+              &ldquo;Certainty-First.&rdquo;
+            </p>
+            <div class="metric">
+              <h3 class="metric__title">Internal Audit</h3>
+              <p class="metric__body">Facilitated workshops with 20+ stakeholders (PMs, BAs, Eng) to map the &ldquo;Value Leakage&rdquo; in our current delivery cycle</p>
+            </div>
+            <div class="metric">
+              <h3 class="metric__title">The Framework</h3>
+              <p class="metric__body">Co-designed a tailored Double-Diamond workflow and a RACI Matrix to clarify ownership, ensuring no design work starts without a validated problem statement</p>
+            </div>
+            <div class="metric">
+              <h3 class="metric__title">Engineering Alignment</h3>
+              <p class="metric__body">Acted as a mediator to rebuild trust with dev teams by introducing &ldquo;Discovery Planning,&rdquo; ensuring that by the time a ticket hits a sprint, its business value is 90% &ldquo;de-risked.&rdquo;</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Impact -->
+        <article class="case-block case-block--impact">
+          <h2 class="case-block__title">Impact</h2>
+          <div class="metric">
+            <h3 class="metric__title">25% Decrease in &ldquo;Scrapped&rdquo; Features</h3>
+            <p class="metric__body">By implementing mandatory discovery checkpoints, we started identifying early redundant features before they reached the expensive development phases</p>
+          </div>
+          <div class="metric">
+            <h3 class="metric__title">Increase in Engineering Velocity</h3>
+            <p class="metric__body">Reduced &ldquo;re-work&rdquo; and context switching by ensuring 100% of high-priority tasks had cross-functional alignment before grooming</p>
+          </div>
+          <div class="metric">
+            <h3 class="metric__title">60% Adoption Rate</h3>
+            <p class="metric__body">Successfully rolled out the framework to 4 core product teams within the first quarter of implementation</p>
+          </div>
+          <div class="metric">
+            <h3 class="metric__title">Faster Discovery Cycles</h3>
+            <p class="metric__body">Established a &ldquo;Discovery Toolkit&rdquo; that reduced the time to go from &ldquo;Idea&rdquo; to &ldquo;Validated Brief&rdquo; from 6 weeks to 3 weeks</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL + CTA ---------------------------------------- -->
+    <section class="section section--darker" aria-labelledby="cta-title">
+      <div class="container stack stack-2xl">
+        <figure class="testimonial">
+          <img class="testimonial__mark testimonial__mark--open"  src="../assets/icons/quote-open.svg"  alt="" aria-hidden="true" />
+          <img class="testimonial__mark testimonial__mark--close" src="../assets/icons/quote-close.svg" alt="" aria-hidden="true" />
+          <blockquote class="testimonial__quote">
+            New design for Permissions' structure is perfect
+          </blockquote>
+          <figcaption class="testimonial__cite">
+            <span class="testimonial__name">Jonas Hohmann</span>
+            <span class="testimonial__role">Co-Founder &amp; CTO of neoshare AG</span>
+          </figcaption>
+        </figure>
+
+        <a id="cta-title" href="../about.html" class="cta-link">
+          Learn more about my values &amp; strengths
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <!-- #FOOTER -->
+<footer class="footer section--darker">
+  <div class="footer__inner">
+    <span class="footer__copy">Poliksena Christova, 2026</span>
+    <a href="https://www.linkedin.com/in/poliksena-christova/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.behance.net/polyxena" target="_blank" rel="noopener">Behance</a>
+    <span>+359 883 36 2528</span>
+    <a href="https://drive.google.com/file/d/1P525Btr8vrFqQZHJARyFHGom_I9WY881/view?usp=sharing"
+       class="btn btn--outlined" target="_blank" rel="noopener">Download CV <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</footer>
+<!-- /FOOTER -->
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>
